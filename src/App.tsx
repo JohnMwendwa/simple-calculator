@@ -33,37 +33,42 @@ function App() {
   let result: number | null = null;
   let error: string | null = null;
 
-  if (values.first.trim() === "" || values.second.trim() === "") {
-    error = "Please enter both numbers.";
-  } else {
-    const first = Number(values.first);
-    const second = Number(values.second);
+  const hasFirstValue = values.first.trim() !== "";
+  const hasSecondValue = values.second.trim() !== "";
 
-    if (!Number.isFinite(first) || !Number.isFinite(second)) {
-      error = "Please enter valid numbers.";
+  if (hasFirstValue || hasSecondValue) {
+    if (!hasFirstValue || !hasSecondValue) {
+      error = "Please enter both numbers.";
     } else {
-      switch (operation) {
-        case "add":
-          result = first + second;
-          break;
-        case "subtract":
-          result = first - second;
-          break;
-        case "multiply":
-          result = first * second;
-          break;
-        case "divide":
-          if (second === 0) {
-            error = "Cannot divide by zero.";
-          } else {
-            result = first / second;
-          }
-          break;
-      }
+      const first = Number(values.first);
+      const second = Number(values.second);
 
-      if (result !== null && !Number.isFinite(result)) {
-        result = null;
-        error = "The result is outside the supported number range.";
+      if (!Number.isFinite(first) || !Number.isFinite(second)) {
+        error = "Please enter valid numbers.";
+      } else {
+        switch (operation) {
+          case "add":
+            result = first + second;
+            break;
+          case "subtract":
+            result = first - second;
+            break;
+          case "multiply":
+            result = first * second;
+            break;
+          case "divide":
+            if (second === 0) {
+              error = "Cannot divide by zero.";
+            } else {
+              result = first / second;
+            }
+            break;
+        }
+
+        if (result !== null && !Number.isFinite(result)) {
+          result = null;
+          error = "The result is outside the supported number range.";
+        }
       }
     }
   }
