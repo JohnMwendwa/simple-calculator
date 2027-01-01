@@ -13,14 +13,28 @@ const Calculate = ({
 }: CalculateProps) => {
   return (
     <div>
-      <input type="number" onChange={onValue1Change} />{" "}
-      <select onChange={onOperationChange}>
+      <input
+        type="number"
+        step="any"
+        inputMode="decimal"
+        aria-label="First number"
+        placeholder="First number"
+        onChange={onValue1Change}
+      />{" "}
+      <select aria-label="Operation" onChange={onOperationChange}>
         <option value="add"> +</option>
         <option value="subtract"> -</option>
         <option value="multiply"> *</option>
         <option value="divide"> /</option>
       </select>{" "}
-      <input type="number" onChange={onValue2Change} />
+      <input
+        type="number"
+        step="any"
+        inputMode="decimal"
+        aria-label="Second number"
+        placeholder="Second number"
+        onChange={onValue2Change}
+      />
     </div>
   );
 };
